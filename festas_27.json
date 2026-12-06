@@ -34,7 +34,7 @@
             "min": 0,
             "fat": 1,
             "value": 600,
-            "sound": false
+            "sound": true
         },
         {
             "local": "Cova da Lua",
@@ -61,6 +61,18 @@
             "sound": true
         },
         {
+            "local": "Morgade",
+            "day": "08",
+            "month": "Agosto",
+            "month_number": 8,
+            "dinner": 0,
+            "hour": 10,
+            "min": 0,
+            "fat": 0,
+            "value": 600,
+            "sound": false
+        },
+        {
             "local": "Cabanas",
             "day": "12",
             "month": "Agosto",
@@ -70,7 +82,7 @@
             "min": 0,
             "fat": 0,
             "value": 320,
-            "sound": true
+            "sound": false
         },
         {
             "local": "Franco",
@@ -82,7 +94,7 @@
             "min": 0,
             "fat": 0,
             "value": 0,
-            "sound": true
+            "sound": false
         }
     ]
 }
