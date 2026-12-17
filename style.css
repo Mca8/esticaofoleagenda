@@ -594,3 +594,38 @@ button {
     background: #66dcec;
 }
 
+.agenda-preparation {
+    text-align: center;
+    padding: 40px 20px;
+    color: #101722;
+}
+
+.calendar-animation {
+    width: 65px;
+    height: 65px;
+    animation: calendarPulse 2s infinite ease-in-out;
+}
+
+.agenda-preparation h2 {
+    font-size: 26px;
+    margin: 15px 0 5px;
+}
+
+.agenda-preparation p {
+    font-size: 14px;
+    color: #888;
+    margin: 10px 0 20px;
+}
+
+@keyframes calendarPulse {
+    0%, 100% {
+        transform: scale(1) rotate(-5deg);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.15) rotate(5deg);
+        opacity: 0.6;
+    }
+}
+

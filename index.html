@@ -20,7 +20,6 @@
           <div class="d-flex justify-center">
             <img src="logo.png" class="class-img" alt="Estica o Fole">
           </div>
-          <!-- <h2 class="calendar-container__title"></h2> -->
         </div>
       </div>
 
@@ -36,9 +35,18 @@
         </div>
           
       </div>
+      <div class="agenda-preparation">
+          <img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/calendar-days.svg"
+              class="calendar-animation"
+              alt="Calendário">
+
+          <h2>Agenda 2027</h2>
+
+          <strong>Em preparação...</strong>
+      </div>
       <div class="events-container containerJaneiro" style="display: none;">
         <span class="events__title">Janeiro</span>
-        <ul class="events__list Janeiro"></ul>
+        <ul class="events_month Janeiro"></ul>
       </div>
       <div class="events-container containerFevereiro" style="display: none;">
         <span class="events__title">Fevereiro</span>
@@ -92,55 +100,99 @@
 
   <script>
 
+function checkAgendaDate() {
+
+    const today = new Date();
+    const startDate = new Date(2027, 0, 1, 0, 5, 0);
+
+    console.log("Hora atual:", today.toLocaleString('pt-PT'));
+
+    if (today >= startDate) {
+        $('.agenda-preparation').hide();
+    } else {
+        $('.agenda-preparation').show();
+    }
+}
+
+$(document).ready(function () {
+
+  
+    checkAgendaDate();
+
+
+    setInterval(function () {
+        checkAgendaDate();
+    }, 1000);
+
+});
+
   jQuery(function() {
 
 
     var dateIn = new Date();
     let dateMonth = dateIn.getMonth()+1;
     let day = dateIn.getDate();
+    let hide_obs = ''
+    let not_hour = ''
 
     console.log('mes-'+dateMonth+' / day-'+day);
 
 
     var festas = [];
 
-    jQuery.getJSON('festas_general.json', function(data) {
+    jQuery.getJSON('festas_27.json', function(data) {
 
 
       jQuery.each(data.festas, function(i, f) {
 
         if(f.hour === 0){
-          hour = '<span class="events__tag events__tag--highlighted"><span>SEM HORA</span></span>';
+          not_hour = 'nohour'
+          hour = 'SEM HORA';
         }else{
+          not_hour = 'sihour'
           if(f.min === 0){
-            hour = '<span class="events__tag date_big">'+f.hour+'H00</span>';
+            hour = f.hour+'H00';
           }else{
-            hour = '<span class="events__tag date_big">'+f.hour+'H'+f.min+'</span>';
+            hour = f.hour+'H'+f.min;
           }
           
         }
-        if(f.dinner === 0){
-          dinner = '';
-        }else{
-            dinner = '<i class="fa-solid fa-utensils"></i>';
-        }
-        if(f.sound === false){
-          sound = '';
-        }else{
-            sound = '<i class="fa-solid fa-drum"></i>';
+        if (f.obs && f.obs.trim() !== "") {
+          hide_obs = ''
+        } else {
+          hide_obs = 'd-none'
         }
 
+        if(f.sound === false){
+          sound = '<i class="fa-solid fa-square-xmark" style="color: #EA4335"></i>';
+          clortxt = 'txt_off'
+        }else{
+          sound = '<i class="fa-solid fa-square-check" style="color:#34B233"></i>';
+          clortxt = ''
+        }
+
+        if(f.dinner === 0){
+          hide_dinner = 'd-none'
+        }else{
+          hide_dinner = ''
+        }
         
-        var tblRow = '<li class="events__item day-'+f.day+'"><div class="events__item--left"><span class="events__name">'+ f.day +' - '+ f.month +'</span><span class="events__date">'+ f.local +'</span></div><span class="events__tag events__tag--dinner">'+dinner+'</span><span class="events__tag events__tag--sound">'+sound+'</span>'+hour+'</li>';
+
+        var tblRow = '<li class="events_item day-'+f.day+'"><div class="items_1"><div class="calendar-date"><span class="calendar-day">'+ f.day +'</span></div><div class="event_description"><div class="location p-2"><div class="icon-location"><i class="fa-solid fa-location-dot"></i></div><div class="name-local"><p>'+ f.local +'</p><p class="localcons">'+ f.localDistrict +'</p></div></div><div class="sound-dinner-hours"><div class="hours"><button class="btn-hours '+ not_hour +'"><span>'+hour+'</span></button></div></div></div></div><div class="items_2 active"><div class="formatype"><p>SOM: ' +sound+ '</p><p class="dinner-check '+ hide_dinner +'"><i class="fa-solid fa-utensils"></i></p></div><div class="observation '+ hide_obs +'"><p><b>OBS:</b><span> '+ f.obs +'</span></p></div></div></li>';
+
+             
+
 
 
           // ADD to content
           jQuery(tblRow).appendTo('.container'+f.month+' .events__list.'+f.month+'');
 
+          // Show all widouth filter
+          // jQuery('.container'+f.month).css('display', 'block');
+
           // Verify dates to last with now date
           if(f.month_number < dateMonth){
             jQuery('.container'+f.month).css('display', 'none');
-
           }else{
             if(f.month_number == dateMonth && f.day <= day){
               jQuery('.container'+f.month).find('.day-'+f.day).css('display', 'none');
