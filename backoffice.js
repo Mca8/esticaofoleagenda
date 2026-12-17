@@ -204,11 +204,22 @@ function renderLista() {
         }
 
         item.innerHTML = `
+
             <div class="festa-info">
 
-                <div class="festa-local">
-                    ${index + 1} - ${escapeHTML(festa.local)}
+                <div class="festa-number">
+                    Festa - ${index + 1}
                 </div>
+
+                <div class="festa-local">
+                    ${escapeHTML(festa.local)}
+                </div>
+
+                ${festa.localDistrict ? `
+                    <div class="festa-district">
+                        ${escapeHTML(festa.localDistrict)}
+                    </div>
+                ` : ""}
 
                 <div class="festa-data">
                     ${festa.day} ${nomeMes} · ${horaTexto}
@@ -217,8 +228,9 @@ function renderLista() {
             </div>
 
             <div class="festa-edit">
-                <i class="fa-solid fa-pen-to-square"></i>
+                <i class="fa-solid fa-chevron-right"></i>
             </div>
+
         `;
 
         item.addEventListener("click", function() {
@@ -247,6 +259,9 @@ function editarFesta(index) {
     document.getElementById("editLocal").value =
         festa.local || "";
 
+    document.getElementById("editLocalDistrict").value =
+        festa.localDistrict || "";
+
     document.getElementById("editDay").value =
         festa.day || "";
 
@@ -263,12 +278,13 @@ function editarFesta(index) {
         festa.dinner ?? 0;
 
     document.getElementById("editSound").value =
-        festa.sound === true
-            ? "true"
-            : "false";
+        festa.sound === true ? "true" : "false";
 
     document.getElementById("editValue").value =
         festa.value ?? 0;
+
+    document.getElementById("editObs").value =
+        festa.obs || "";
 
     document.getElementById("btnEliminar").style.display =
         "block";
@@ -290,20 +306,25 @@ function novaFesta() {
         "Nova Festa";
 
     document.getElementById("editLocal").value = "";
+
+    document.getElementById("editLocalDistrict").value = "";
+
     document.getElementById("editDay").value = "";
 
     document.getElementById("editMonth").value =
         new Date().getMonth() + 1;
 
     document.getElementById("editHour").value = 0;
+
     document.getElementById("editMin").value = 0;
 
     document.getElementById("editDinner").value = 0;
 
-    document.getElementById("editSound").value =
-        "false";
+    document.getElementById("editSound").value = "false";
 
     document.getElementById("editValue").value = 0;
+
+    document.getElementById("editObs").value = "";
 
     document.getElementById("btnEliminar").style.display =
         "none";
@@ -323,6 +344,11 @@ function guardarModal() {
         .value
         .trim();
 
+    const localDistrict = document
+        .getElementById("editLocalDistrict")
+        .value
+        .trim();
+
     const day = document
         .getElementById("editDay")
         .value;
@@ -336,14 +362,23 @@ function guardarModal() {
         return;
     }
 
-    if (!day) {
-        alert("Indica o dia.");
+    if (!day || Number(day) < 1 || Number(day) > 31) {
+        alert("Indica um dia válido.");
         return;
     }
 
+    // Preservar os campos existentes ao editar
+    const festaAnterior = novaFestaAberta
+        ? {}
+        : dados.festas[festaAtualIndex];
+
     const festa = {
 
+        ...festaAnterior,
+
         local: local,
+
+        localDistrict: localDistrict,
 
         day: String(day),
 
@@ -363,13 +398,21 @@ function guardarModal() {
             document.getElementById("editMin").value
         ),
 
+        fat: festaAnterior.fat ?? 1,
+
+        value: Number(
+            document.getElementById("editValue").value
+        ),
+
         sound:
             document.getElementById("editSound").value
             === "true",
 
-        value: Number(
-            document.getElementById("editValue").value
-        )
+        obs: document
+            .getElementById("editObs")
+            .value
+            .trim()
+
     };
 
     if (novaFestaAberta) {
@@ -379,6 +422,7 @@ function guardarModal() {
     } else {
 
         dados.festas[festaAtualIndex] = festa;
+
     }
 
     ordenarFestas();
