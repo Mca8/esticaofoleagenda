@@ -211,6 +211,10 @@ function renderLista() {
                     Festa - ${index + 1}
                 </div>
 
+                <div class="festa-data">
+                    ${festa.day} ${nomeMes} · ${horaTexto}
+                </div>
+
                 <div class="festa-local">
                     ${escapeHTML(festa.local)}
                 </div>
@@ -221,9 +225,6 @@ function renderLista() {
                     </div>
                 ` : ""}
 
-                <div class="festa-data">
-                    ${festa.day} ${nomeMes} · ${horaTexto}
-                </div>
 
             </div>
 
@@ -239,7 +240,9 @@ function renderLista() {
 
         container.appendChild(item);
     });
+    atualizarResumo();
 }
+
 
 
 // =====================================================
@@ -682,6 +685,131 @@ document
         }
 
     });
+
+const PIN_RESUMO = "2040";
+
+let resumoDesbloqueado = false;
+
+
+function toggleResumo() {
+
+    document
+        .getElementById("resumoContent")
+        .classList.toggle("collapsed");
+
+    document
+        .getElementById("resumoArrow")
+        .classList.toggle("open");
+
+}
+
+
+function desbloquearResumo() {
+
+    const pin = document
+        .getElementById("resumoPin")
+        .value
+        .trim();
+
+    if (pin !== PIN_RESUMO) {
+
+        alert("PIN incorreto.");
+
+        return;
+    }
+
+    resumoDesbloqueado = true;
+
+    document
+        .getElementById("resumoLogin")
+        .classList.add("collapsed");
+
+    document
+        .getElementById("resumoDados")
+        .classList.remove("collapsed");
+
+    document.getElementById("resumoPin").value = "";
+
+    atualizarResumo();
+
+}
+
+
+function bloquearResumo() {
+
+    resumoDesbloqueado = false;
+
+    document
+        .getElementById("resumoLogin")
+        .classList.remove("collapsed");
+
+    document
+        .getElementById("resumoDados")
+        .classList.add("collapsed");
+
+    document
+        .getElementById("resumoContent")
+        .classList.add("collapsed");
+
+    document
+        .getElementById("resumoArrow")
+        .classList.remove("open");
+
+}
+function atualizarResumo() {
+
+    if (!resumoDesbloqueado) return;
+
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    const ano = hoje.getFullYear();
+
+    let feitas = 0;
+    let pendentes = 0;
+    let valorTotal = 0;
+
+    dados.festas.forEach(function (festa) {
+
+        const dataFesta = new Date(
+            ano,
+            Number(festa.month_number) - 1,
+            Number(festa.day)
+        );
+
+        if (dataFesta < hoje) {
+            feitas++;
+        } else {
+            pendentes++;
+        }
+
+        valorTotal += Number(festa.value) || 0;
+
+    });
+
+    document.getElementById("totalFeitas").innerText =
+        feitas;
+
+    document.getElementById("totalPendentes").innerText =
+        pendentes;
+
+    document.getElementById("totalFestas").innerText =
+        dados.festas.length;
+
+    document.getElementById("valorTotal").innerText =
+        formatarEuro(valorTotal);
+
+}
+
+
+function formatarEuro(valor) {
+
+    return valor.toLocaleString("pt-PT", {
+        style: "currency",
+        currency: "EUR"
+    });
+
+}
 
 
 // =====================================================

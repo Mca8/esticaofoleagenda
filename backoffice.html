@@ -138,14 +138,21 @@
         }
 
         .festa-local {
-            font-weight: 700;
-            font-size: 15px;
-            margin-bottom: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
         }
 
         .festa-data {
-            font-size: 13px;
-            color: #666;
+            font-size: 18px;
+            color: #000;
+            margin-bottom: 8px;
+            font-weight: bold;
+            background: #fdca40;
+            padding: 8px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+            border: 2px solid #dedede;
         }
 
         .festa-edit {
@@ -305,13 +312,127 @@
             font-weight: 600;
             text-transform: uppercase;
             color: #999;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         .festa-district {
             font-size: 12px;
             color: #777;
-            margin-bottom: 5px;
+            margin-bottom: 0;
+        }
+        .resumo-box {
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .resumo-header {
+            min-height: 52px;
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .resumo-header > div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resumo-content {
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .collapsed {
+            display: none !important;
+        }
+
+        #resumoArrow {
+            font-size: 13px;
+            transition: transform .2s ease;
+        }
+
+        #resumoArrow.open {
+            transform: rotate(180deg);
+        }
+
+        .resumo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .resumo-card {
+            background: #f5f5f5;
+            padding: 12px 5px;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .resumo-card span {
+            font-size: 11px;
+            color: #777;
+        }
+
+        .resumo-card strong {
+            font-size: 28px;
+        }
+
+        .resumo-card.feitas strong {
+            color: #198754;
+        }
+
+        .resumo-card.pendentes strong {
+            color: #d98b00;
+        }
+
+        .resumo-valor-total {
+            background: #222;
+            color: #fff;
+            padding: 20px 10px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .resumo-valor-total span {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            opacity: .7;
+            margin-bottom: 8px;
+        }
+
+        .resumo-valor-total strong {
+            font-size: 26px;
+        }
+
+        .btn-resumo,
+        .btn-bloquear {
+            width: 100%;
+            padding: 12px;
+            border: 0;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-resumo {
+            background: #222;
+            color: #fff;
+        }
+
+        .btn-bloquear {
+            background: #eee;
+            color: #555;
         }
 
         @media(max-width: 500px) {
@@ -383,7 +504,86 @@
     </div>
 
 </div>
+<div class="resumo-box">
 
+    <div class="resumo-header" onclick="toggleResumo()">
+
+        <div>
+            <i class="fa-solid fa-lock"></i>
+            <strong>Resumo da agenda</strong>
+        </div>
+
+        <i
+            id="resumoArrow"
+            class="fa-solid fa-chevron-down"
+        ></i>
+
+    </div>
+
+    <div id="resumoContent" class="resumo-content collapsed">
+
+        <div id="resumoLogin">
+
+            <label>PIN de acesso</label>
+
+            <input
+                type="password"
+                id="resumoPin"
+                inputmode="numeric"
+                placeholder="Introduz o PIN"
+            >
+
+            <button
+                class="btn-resumo"
+                onclick="desbloquearResumo()"
+            >
+                Desbloquear
+            </button>
+
+        </div>
+
+        <div id="resumoDados" class="collapsed">
+
+            <div class="resumo-grid">
+
+                <div class="resumo-card feitas">
+                    <span>Feitas</span>
+                    <strong id="totalFeitas">0</strong>
+                </div>
+
+                <div class="resumo-card pendentes">
+                    <span>Por fazer</span>
+                    <strong id="totalPendentes">0</strong>
+                </div>
+
+                <div class="resumo-card total">
+                    <span>Total</span>
+                    <strong id="totalFestas">0</strong>
+                </div>
+
+            </div>
+
+            <div class="resumo-valor-total">
+
+                <span>Valor total da agenda</span>
+
+                <strong id="valorTotal">0,00 €</strong>
+
+            </div>
+
+            <button
+                class="btn-bloquear"
+                onclick="bloquearResumo()"
+            >
+                <i class="fa-solid fa-lock"></i>
+                Bloquear resumo
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
     <div class="top-actions">
         <button
             type="button"
